@@ -1,0 +1,5 @@
+id,name,specialty,npi_number,status,created_date,territory_id
+ACC001,Dr. Ramesh Iyer,Cardiology,1234567890,Active,2024-01-15,TER01
+ACC002,Dr. Priya S. Nair,Oncology,2234567891,Active,2024-02-10,TER02
+ACC003,Dr. Arjun Mehta,Neurology,3234567XYZ,Active,2024-03-05,TER01
+ACC004,Dr. Kavita Rao,Pediatrics,4234567893,,2024-04-20,TER03

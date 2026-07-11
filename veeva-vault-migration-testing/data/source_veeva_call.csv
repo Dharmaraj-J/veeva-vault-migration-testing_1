@@ -1,0 +1,6 @@
+Call_ID__c,Account_ID__c,Call_Date__c,Call_Type__c,Duration_Minutes__c,Rep_ID__c
+CALL001,ACC001,2024-06-01,Detailing,30,REP01
+CALL002,ACC002,2024-06-02,Detailing,30,REP02
+CALL003,ACC003,2024-06-03,Sample Drop,15,REP01
+CALL004,ACC004,2024-06-04,Detailing,45,REP03
+CALL005,ACC999,2024-06-05,Detailing,20,REP02

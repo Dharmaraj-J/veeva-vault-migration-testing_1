@@ -1,0 +1,5 @@
+neuro-san
+neuro-san-web-client
+langchain-mistralai
+python-dotenv
+requests

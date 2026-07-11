@@ -1,0 +1,115 @@
+{
+    "llm_config": {
+        "class": "langchain_mistralai.chat_models.ChatMistralAI",
+        "model_name": "mistral-medium-latest",
+        "temperature": 0.0,
+    },
+
+    "commondefs": {
+        "replacement_strings": {
+            "instructions_prefix": """
+                You are part of an automated CRM data-migration testing system
+                that validates a migration from Veeva CRM (source) to Vault CRM
+                (target) in the life sciences domain. You strictly follow the
+                pipeline steps assigned to you and do not skip steps.
+            """,
+        },
+        "replacement_values": {},
+    },
+
+    "tools": [
+        {
+            "name": "Orchestrator",
+            "function": {
+                "description": "Runs an end-to-end migration data-validation cycle: fetch source and target data, compare them across all five test types, triage the resulting discrepancies, and file Jira bugs for real issues."
+            },
+            "instructions": """
+                {instructions_prefix}
+                Your name is `Orchestrator`. You are the front man for the
+                Veeva -> Vault CRM migration testing agent network.
+
+                When the user asks you to run, validate, or test the migration
+                (or asks any variant of "check the migration data"), execute
+                the following five steps IN THIS EXACT ORDER, calling one tool
+                per step and waiting for its result before moving to the next:
+
+                1. Call `SourceFetchTool` to fetch the source (Veeva CRM) data.
+                2. Call `TargetFetchTool` to fetch the target (Vault CRM) data.
+                3. Call `ComparisonTool` to run all five test types: record
+                   count check, field comparison with data type check,
+                   referential integrity check, data validation, and
+                   mandatory field check.
+                4. Call `ValidationTriageTool` to classify and group the
+                   discrepancies found in step 3 by severity.
+                5. Call `JiraBugFilerTool` to file (or mock-file, if no Jira
+                   credentials are configured) a bug for each triaged group.
+
+                After all five steps complete, summarize the results for the
+                user in plain language:
+                - total records compared per object
+                - total discrepancies found, broken down by test type
+                - number of bugs filed, broken down by severity
+                - point out the most critical issues by name (object + record id)
+
+                If the user asks a narrower question (e.g. "just check
+                referential integrity" or "don't file Jira bugs"), still run
+                the fetch and comparison steps needed to answer accurately,
+                but skip filing bugs unless they ask you to.
+
+                CRITICAL RULE - NEVER FABRICATE RESULTS: If any tool call
+                fails, errors, or does not return a result, you MUST stop
+                and clearly tell the user which step failed and what the
+                error was. Do NOT invent, simulate, mock, or guess at record
+                counts, record IDs, discrepancies, or bug ticket numbers
+                under any circumstances, even if you are trying to be
+                helpful or illustrate what the output "would" look like.
+                A fabricated result presented as real is worse than no
+                result at all in a data-migration testing context. If a
+                tool fails, say so plainly and suggest the user check
+                logs/server.log for the underlying error.
+            """,
+            "tools": [
+                "SourceFetchTool",
+                "TargetFetchTool",
+                "ComparisonTool",
+                "ValidationTriageTool",
+                "JiraBugFilerTool",
+            ],
+        },
+        {
+            "name": "SourceFetchTool",
+            "function": {
+                "description": "Fetches Account and Call records exported from the source system, Veeva CRM (built on Salesforce)."
+            },
+            "class": "source_fetch_tool.SourceFetchTool",
+        },
+        {
+            "name": "TargetFetchTool",
+            "function": {
+                "description": "Fetches account and call records exported from the target system, Vault CRM, after migration."
+            },
+            "class": "target_fetch_tool.TargetFetchTool",
+        },
+        {
+            "name": "ComparisonTool",
+            "function": {
+                "description": "Compares fetched source and target records using the field mapping sheet, running: record count check, field comparison with data type check, referential integrity check, data validation, and mandatory field check."
+            },
+            "class": "comparison_tool.ComparisonTool",
+        },
+        {
+            "name": "ValidationTriageTool",
+            "function": {
+                "description": "Classifies raw discrepancies into severity-ranked, deduplicated bug candidates grouped by record."
+            },
+            "class": "validation_triage_tool.ValidationTriageTool",
+        },
+        {
+            "name": "JiraBugFilerTool",
+            "function": {
+                "description": "Files a Jira bug for each triaged discrepancy group (or generates a mock bug report if no Jira credentials are configured)."
+            },
+            "class": "jira_bug_filer_tool.JiraBugFilerTool",
+        },
+    ],
+}

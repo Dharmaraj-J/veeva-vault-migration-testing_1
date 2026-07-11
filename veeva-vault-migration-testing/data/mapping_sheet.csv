@@ -1,0 +1,14 @@
+source_object,source_field,target_object,target_field,data_type,is_mandatory,is_key,reference_object
+Account,Account_ID__c,account,id,string,TRUE,TRUE,
+Account,Account_Name__c,account,name,string,TRUE,FALSE,
+Account,Specialty__c,account,specialty,string,FALSE,FALSE,
+Account,NPI_Number__c,account,npi_number,string,TRUE,FALSE,
+Account,Status__c,account,status,string,TRUE,FALSE,
+Account,Created_Date__c,account,created_date,date,TRUE,FALSE,
+Account,Territory_ID__c,account,territory_id,string,FALSE,FALSE,territory
+Call2,Call_ID__c,call,id,string,TRUE,TRUE,
+Call2,Account_ID__c,call,account_id,string,TRUE,FALSE,account
+Call2,Call_Date__c,call,call_date,date,TRUE,FALSE,
+Call2,Call_Type__c,call,call_type,string,FALSE,FALSE,
+Call2,Duration_Minutes__c,call,duration_minutes,integer,FALSE,FALSE,
+Call2,Rep_ID__c,call,rep_id,string,TRUE,FALSE,user
